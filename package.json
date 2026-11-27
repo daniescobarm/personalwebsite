@@ -8,7 +8,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "deploy": "vite build && cd dist && git init -q -b gh-pages && git add -A && git -c user.name='Daniela Escobar' -c user.email=daniescobar11@gmail.com commit -q -m Deploy && git push -f https://github.com/daniescobarm/personalwebsite.git gh-pages && rm -rf .git"
+    "deploy": "vite build && npm run push-pages",
+    "deploy:placeholder": "rm -rf dist && mkdir dist && cp placeholder/index.html public/CNAME public/.nojekyll dist/ && npm run push-pages",
+    "push-pages": "cd dist && git init -q -b gh-pages && git add -A && git -c user.name='Daniela Escobar' -c user.email=daniescobar11@gmail.com commit -q -m Deploy && git push -f https://github.com/daniescobarm/personalwebsite.git gh-pages && rm -rf .git"
   },
   "devDependencies": {
     "vite": "^6.4.5"
